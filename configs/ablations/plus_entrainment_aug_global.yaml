@@ -1,0 +1,8 @@
+exp_name: plus_entrainment_aug
+data: {mmash_root: data/mmash, nhanes_root: data/nhanes, pamap2_root: data/pamap2, window_size: 240, stride: 30, mask_rate: 0.1}
+model: {hidden: 128, max_subjects: 256, use_phase_head: true, use_prc_gating: true, alpha_per_subject: false, use_entrainment_aug: true, entrainment_mode: global, use_mech_residual: false, use_disentangle: false, use_lowfreq_regularizer: false, use_nhanes_pretrain: false, nhanes_pretrain_ckpt: runs/nhanes_pretrain.pt, hopf_lambda: 0.1, hopf_beta: 0.1, no_light: false, no_activity: false, no_time_embedding: false}
+augment: {max_shift_min: 120}
+loss: {w_circular: 0.1, w_entrainment: 0.2, w_disentangle: 0.2, w_lowfreq: 0.05}
+train: {seed: 42, batch_size: 32, lr: 0.001, max_steps: 120, log_every: 20, use_tensorboard: false, device: auto}
+eval: {reent_shift_min: 120}
+transfer: {run_pamap2_eval: false}

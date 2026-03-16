@@ -1,0 +1,11 @@
+torch>=2.1
+numpy>=1.24
+pandas>=2.0
+pyyaml>=6.0
+tqdm>=4.66
+tensorboard>=2.14
+scikit-learn>=1.3
+scipy>=1.11
+matplotlib>=3.8
+pyedflib>=0.1.38
+statsmodels>=0.14
